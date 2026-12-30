@@ -1,0 +1,21 @@
+sudo: required
+
+language: java
+
+services:
+  - docker
+
+before_script:
+  - docker login -u $DOCKER_USERNAME -p $DOCKER_PASSWORD
+#  - docker build -t $DOCKER_USERNAME/rent-real-estate-api ./rentRealEstate
+#  - docker build -t $DOCKER_USERNAME/real_estate ./realEstate
+#  - docker build -t $DOCKER_USERNAME/real-estate-history ./realEstateHistory
+  - docker push $DOCKER_USERNAME/real_estate
+  - docker push $DOCKER_USERNAME/rent-real-estate-api
+  - docker push $DOCKER_USERNAME/real-estate-history
+  - docker push $DOCKER_USERNAME/real-estate-users
+  - docker push $DOCKER_USERNAME/real-estate-comment
+  - docker push $DOCKER_USERNAME/real-estate-recommendation
+  - docker push $DOCKER_USERNAME/real-estate-distance
+  - docker push $DOCKER_USERNAME/real-estate-ads
+#  - docker-compose up -d
